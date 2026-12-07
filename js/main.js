@@ -12,6 +12,7 @@
 import { initThemeToggle } from './theme.js';
 import { initTodayDate } from './home.js';
 import { initWeather } from './weather.js';
+import { initHolidays } from './holidays.js';
 import { initEvents } from './events.js';
 import { initSpotList } from './map.js';
 import { initMealFilter } from './dining.js';
@@ -22,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initTodayDate();
   initWeather();
+  initHolidays();
   initEvents();
   initSpotList();
   initMealFilter();

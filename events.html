@@ -127,8 +127,10 @@
         <section class="card mb-3">
           <div class="card-body">
             <h2 class="h5">Upcoming holidays / breaks</h2>
-            <!-- TODO: fill from the Nager.Date API (added in a later commit) -->
-            <p class="mb-0 text-muted">Holiday list coming soon <span class="badge text-bg-secondary">In progress</span></p>
+            <!-- Filled by js/holidays.js (Nager.Date API) -->
+            <div id="holidayList" aria-live="polite">
+              <p class="mb-0 text-muted">Loading holidays&hellip;</p>
+            </div>
           </div>
         </section>
         <section class="card">
