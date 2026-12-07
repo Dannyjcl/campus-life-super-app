@@ -4,31 +4,10 @@
 'use strict';
 
 /* ==========================================================================
-   1. SAMPLE DATA
-   Stored in plain JS arrays so the pages work without a server (fetching a
-   .json file does not work when index.html is opened straight from disk).
-   NOTE: these entries are sample data for the MVP, not an official schedule.
+   1. DISPLAY SETTINGS
+   The EVENTS and SPOTS arrays live in js/data.js, which each page loads
+   with its own <script> tag before this file.
    ========================================================================== */
-const EVENTS = [
-  { id: 1, title: 'Honors Convocation',      category: 'Academic',   date: '2026-11-19', location: 'Christian Center' },
-  { id: 2, title: 'Fall Choir Concert',      category: 'Arts',       date: '2026-11-20', location: 'Christian Center' },
-  { id: 3, title: 'Home Football Game',      category: 'Athletics',  date: '2026-11-21', location: 'Harper Davis Field' },
-  { id: 4, title: 'Greek Philanthropy Night', category: 'Greek Life', date: '2026-11-22', location: 'Greek houses' },
-  { id: 5, title: 'Study Break Social',      category: 'Social',     date: '2026-11-23', location: 'Millsaps-Wilson Library' },
-  { id: 6, title: 'Finals Study Session',    category: 'Academic',   date: '2026-11-30', location: 'Ford Academic Complex' },
-  { id: 7, title: 'Student Art Gallery Opening', category: 'Arts',   date: '2026-12-02', location: 'Christian Center' },
-  { id: 8, title: 'Intramural Kickball',     category: 'Athletics',  date: '2026-12-03', location: 'Harper Davis Field' }
-];
-
-const SPOTS = [
-  { id: 'millsaps-wilson-library', name: 'Millsaps-Wilson Library', category: 'Study' },
-  { id: 'ford-academic-complex',   name: 'Ford Academic Complex',   category: 'Study' },
-  { id: 'dining-hall',             name: 'Dining hall',             category: 'Dining' },
-  { id: 'cafe',                    name: 'Cafe',                    category: 'Dining' },
-  { id: 'harper-davis-field',      name: 'Harper Davis Field',      category: 'Athletics' },
-  { id: 'greek-houses',            name: 'Greek houses',            category: 'Greek' }
-];
-
 // Bootstrap badge color for each spot category
 const SPOT_BADGE = {
   Study: 'text-bg-primary',
