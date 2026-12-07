@@ -10,7 +10,7 @@
 // page and returns early if not, so it is safe to call all of them everywhere.
 
 import { initThemeToggle } from './theme.js';
-import { initTodayDate } from './home.js';
+import { initTodayDate, initSavedCount } from './home.js';
 import { initWeather } from './weather.js';
 import { initHolidays } from './holidays.js';
 import { initEvents } from './events.js';
@@ -22,6 +22,7 @@ import { initMealFilter } from './dining.js';
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initTodayDate();
+  initSavedCount();
   initWeather();
   initHolidays();
   initEvents();
