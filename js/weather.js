@@ -37,6 +37,37 @@ function describeWeather(code) {
   return { text: 'Conditions unavailable', icon: '❓' };
 }
 
+// True if value is an array of numbers (null or text inside would print "NaN°")
+function isNumberArray(value) {
+  return Array.isArray(value) && value.every((item) => typeof item === 'number');
+}
+
+// Data-shape check (added after peer code review): make sure every field that
+// renderWeather() uses exists and has the expected type. If the API ever
+// changes or sends a partial response, we show the friendly error instead of
+// broken text like "undefined°F".
+function isValidWeather(data) {
+  // data, data.current and data.daily must all be objects
+  if (!data || !data.current || !data.daily) return false;
+
+  // Current conditions: one temperature number and one weather code number
+  if (typeof data.current.temperature_2m !== 'number') return false;
+  if (typeof data.current.weather_code !== 'number') return false;
+
+  // Daily forecast: four parallel arrays, one entry per day
+  const daily = data.daily;
+  if (!Array.isArray(daily.time)) return false;
+  if (!isNumberArray(daily.weather_code)) return false;
+  if (!isNumberArray(daily.temperature_2m_max)) return false;
+  if (!isNumberArray(daily.temperature_2m_min)) return false;
+
+  // The arrays line up by index (day 1 is index 1 in each), so their lengths must match
+  const days = daily.time.length;
+  return daily.weather_code.length === days &&
+    daily.temperature_2m_max.length === days &&
+    daily.temperature_2m_min.length === days;
+}
+
 // Fetch and validate the weather data. Throws an Error on any problem;
 // the caller decides how to show it to the user.
 async function fetchWeather() {
@@ -55,8 +86,8 @@ async function fetchWeather() {
 
     const data = await response.json();
 
-    // Confirm the pieces we need are really there before using them
-    if (!data.current || !data.daily || !Array.isArray(data.daily.time)) {
+    // Confirm every field renderWeather() reads is really there before using it
+    if (!isValidWeather(data)) {
       throw new Error('Weather data was in an unexpected format');
     }
     return data;
