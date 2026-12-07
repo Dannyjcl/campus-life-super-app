@@ -12,15 +12,13 @@ Built as the final project for my Web Development course (Rize Education).
 
 ## Screenshots
 
+All screenshots are in dark mode. The Theme button in the header switches to the light theme.
+
 | Desktop | Mobile |
 | --- | --- |
-| ![Home page on desktop with weather, next meal and highlights](screenshots/home-desktop.png) | ![Home page on a phone](screenshots/home-mobile.png) |
-| ![Events page with search, category chips and starred favorites](screenshots/events-desktop.png) | ![Events page on a phone](screenshots/events-mobile.png) |
-| ![Dining page with open/closed badges and weekly hours](screenshots/dining-desktop.png) | ![Campus map page on a phone](screenshots/map-mobile.png) |
-
-Dark mode:
-
-![Home page in dark mode](screenshots/home-dark.png)
+| ![Home page on desktop with campus photo, live weather and next meal](screenshots/home-desktop.png) | <img src="screenshots/home-mobile.jpg" alt="Home page on a phone" width="280"> |
+| ![Events page with search, category chips, event cards and upcoming holidays](screenshots/events-desktop.png) | <img src="screenshots/events-mobile.jpg" alt="Events page on a phone with starred favorites" width="280"> |
+| ![Dining page with open/closed badges and today's hours](screenshots/dining-desktop.png) | <img src="screenshots/dining-mobile.jpg" alt="Dining page on a phone" width="280"> |
 
 ## Technologies
 
