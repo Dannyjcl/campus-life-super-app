@@ -1,17 +1,15 @@
 // Campus Life Super App - content data (sample entries, not an official schedule)
-// Kept separate from js/script.js so content is separate from logic: to add an
-// event or a campus spot, edit only this file.
-// This file is loaded with its own <script> tag BEFORE js/script.js, so the
-// constants below already exist when script.js runs.
-'use strict';
+// Kept separate from the logic files: to add an event or a campus spot,
+// edit only this file.
+// Both arrays are exported; events.js and map.js import the one they need.
 
 /* ==========================================================================
    EVENTS - shown on events.html (search + category filter)
-   Stored in plain JS arrays so the pages work without a server (fetching a
-   .json file does not work when index.html is opened straight from disk).
+   Stored as plain JS arrays and exported, so other modules can import them
+   directly with no extra network request.
    date uses "YYYY-MM-DD" so it can be parsed as a local date.
    ========================================================================== */
-const EVENTS = [
+export const EVENTS = [
   { id: 1, title: 'Honors Convocation',      category: 'Academic',   date: '2026-11-19', location: 'Christian Center' },
   { id: 2, title: 'Fall Choir Concert',      category: 'Arts',       date: '2026-11-20', location: 'Christian Center' },
   { id: 3, title: 'Home Football Game',      category: 'Athletics',  date: '2026-11-21', location: 'Harper Davis Field' },
@@ -27,7 +25,7 @@ const EVENTS = [
    SPOTS - shown in the map.html spot list (category checkboxes + search)
    category must match one of the checkbox groups: Study, Dining, Athletics, Greek
    ========================================================================== */
-const SPOTS = [
+export const SPOTS = [
   { id: 'millsaps-wilson-library', name: 'Millsaps-Wilson Library', category: 'Study' },
   { id: 'ford-academic-complex',   name: 'Ford Academic Complex',   category: 'Study' },
   { id: 'dining-hall',             name: 'Dining hall',             category: 'Dining' },

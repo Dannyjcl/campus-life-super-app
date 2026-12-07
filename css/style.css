@@ -7,7 +7,7 @@
 
 /* ---------- 1. Theme colors (CSS variables) ----------
    Light theme is the default; Bootstrap's data-bs-theme="dark" attribute
-   (set on <html> by js/script.js) swaps in the dark values below. */
+   (set on <html> by js/theme.js) swaps in the dark values below. */
 :root {
   --brand: #4b2e83;        /* Millsaps-style purple */
   --brand-dark: #3a2266;
