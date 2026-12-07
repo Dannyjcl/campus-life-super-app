@@ -39,13 +39,23 @@ a {
   color: var(--link);
 }
 
-/* Visible focus state for every interactive element (accessibility) */
+/* Visible focus state for every interactive element (accessibility).
+   Two-tone ring: a dark inner ring (box-shadow) plus an orange outer ring
+   (outline). Orange alone is only 2.1:1 on white, below the 3:1 that WCAG
+   asks for; the dark ring is 17:1 on white and the orange is 5:1 on the
+   purple header, so one of the two always stands out.
+   The .btn / .form-control / .navbar-toggler selectors replace Bootstrap's
+   own softer focus glow, which would otherwise win on specificity. */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-.form-check-input:focus-visible {
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-check-input:focus-visible,
+.navbar-toggler:focus-visible {
   outline: 3px solid #f0a500;
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #1a1a1a;
 }
 
 /* Skip link sits at the top and appears only when focused */
@@ -79,15 +89,17 @@ input:focus-visible,
   --bs-btn-active-border-color: var(--link);
 }
 
-/* Light-purple fill in dark mode needs dark text to stay readable */
-[data-bs-theme="dark"] .btn-primary,
+/* Dark mode: the outline button fills with light purple on hover, so it
+   needs dark text (8.9:1). The solid button darkens on hover, so it keeps
+   white text (13:1); dark text there was only 1.3:1 and nearly invisible. */
 [data-bs-theme="dark"] .btn-outline-primary {
   --bs-btn-hover-color: #1a1a1a;
   --bs-btn-active-color: #1a1a1a;
 }
 
 [data-bs-theme="dark"] .btn-primary {
-  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
 }
 
 .text-bg-primary {
@@ -230,6 +242,13 @@ input:focus-visible,
   display: flex;
   align-items: center;
   gap: 1rem;
+}
+
+/* Favorite star button: Bootstrap's grey (#6c757d) is only 3.3:1 on the dark
+   card background, so use a lighter grey in dark mode (7.4:1) */
+[data-bs-theme="dark"] .fav-btn {
+  --bs-btn-color: #adb5bd;
+  --bs-btn-border-color: #adb5bd;
 }
 
 /* Calendar-style date badge */

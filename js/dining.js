@@ -16,6 +16,7 @@ export function initMealFilter() {
   const chipGroup = document.getElementById('mealChips');
   if (!chipGroup) return;
   const cards = document.querySelectorAll('.dining-card');
+  const countText = document.getElementById('mealCount');
 
   chipGroup.addEventListener('click', (e) => {
     const chip = e.target.closest('.chip');
@@ -28,6 +29,19 @@ export function initMealFilter() {
       // The "hidden" attribute removes the card from layout and from screen readers
       card.hidden = !(meal === 'all' || meals.includes(meal));
     });
+
+    // Update the count (aria-live, so screen readers hear the result)
+    if (countText) {
+      const shown = [...cards].filter((card) => !card.hidden).length;
+      const label = chip.textContent.trim();
+      if (meal === 'all') {
+        countText.textContent = `Showing all ${cards.length} dining locations`;
+      } else if (shown === 0) {
+        countText.textContent = `No locations serve ${label}.`;
+      } else {
+        countText.textContent = `${shown} of ${cards.length} locations serve ${label}`;
+      }
+    }
   });
 }
 

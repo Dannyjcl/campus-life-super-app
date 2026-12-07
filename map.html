@@ -52,7 +52,7 @@
             <li class="nav-item ms-md-3">
               <!-- Dark/light theme toggle; behavior in js/theme.js -->
               <button id="themeToggle" type="button" class="btn btn-outline-light btn-sm" aria-pressed="false">
-                &#9680; Theme
+                <span aria-hidden="true">&#9680;</span> Theme<span class="visually-hidden">: dark mode</span>
               </button>
             </li>
           </ul>
@@ -80,6 +80,8 @@
         </fieldset>
         <label for="spotSearch" class="form-label mb-1">Search spots</label>
         <input type="search" id="spotSearch" class="form-control mb-3" placeholder="Search spots by name&hellip;">
+        <!-- Result count, announced to screen readers when the filters change -->
+        <p id="spotCount" class="small fw-semibold mb-2" aria-live="polite"></p>
         <!-- Spot list: built by js/map.js from the SPOTS array in js/data.js -->
         <ul class="list-group spot-list" id="spotList">
           <li class="list-group-item text-muted">Loading spots&hellip;</li>

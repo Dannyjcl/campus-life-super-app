@@ -53,7 +53,7 @@
             <li class="nav-item ms-md-3">
               <!-- Dark/light theme toggle; behavior in js/theme.js -->
               <button id="themeToggle" type="button" class="btn btn-outline-light btn-sm" aria-pressed="false">
-                &#9680; Theme
+                <span aria-hidden="true">&#9680;</span> Theme<span class="visually-hidden">: dark mode</span>
               </button>
             </li>
           </ul>
@@ -70,7 +70,7 @@
       Hours shown are sample hours, not the official Millsaps schedule.</p>
 
     <!-- Meal-type filter chips -->
-    <div class="chip-row mb-4" role="group" aria-label="Show meal" id="mealChips">
+    <div class="chip-row mb-2" role="group" aria-label="Show meal" id="mealChips">
       <span class="me-2 fw-semibold">Show meal:</span>
       <button type="button" class="btn btn-sm btn-outline-primary chip active" data-meal="all" aria-pressed="true">All</button>
       <button type="button" class="btn btn-sm btn-outline-primary chip" data-meal="breakfast" aria-pressed="false">Breakfast</button>
@@ -78,6 +78,9 @@
       <button type="button" class="btn btn-sm btn-outline-primary chip" data-meal="dinner" aria-pressed="false">Dinner</button>
       <button type="button" class="btn btn-sm btn-outline-primary chip" data-meal="late-night" aria-pressed="false">Late night</button>
     </div>
+
+    <!-- Result count for the meal filter, announced to screen readers -->
+    <p id="mealCount" class="small fw-semibold" aria-live="polite">Showing all 3 dining locations</p>
 
     <!-- One card per dining location. data-location matches an id in DINING (js/data.js);
          js/dining.js fills in the badge, status line and today's hours. -->

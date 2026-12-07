@@ -18,6 +18,7 @@ const SPOT_BADGE = {
 export function initSpotList() {
   const list = document.getElementById('spotList');
   const searchInput = document.getElementById('spotSearch');
+  const countText = document.getElementById('spotCount');
   if (!list || !searchInput) return;
 
   // Checkbox ids map to the category names used in SPOTS
@@ -35,6 +36,9 @@ export function initSpotList() {
       const categoryOn = checkboxes[spot.category] && checkboxes[spot.category].checked;
       return categoryOn && spot.name.toLowerCase().includes(query);
     });
+
+    // aria-live on #spotCount makes screen readers announce the new count
+    if (countText) countText.textContent = `Showing ${matches.length} of ${SPOTS.length} spots`;
 
     list.replaceChildren();
     if (matches.length === 0) {
