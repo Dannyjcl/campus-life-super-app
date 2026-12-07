@@ -1,6 +1,6 @@
 /**
  * @file utils.js - small helper functions shared by the feature modules
- * (events.js, map.js, dining.js, weather.js, holidays.js).
+ * (events.js, dining.js, weather.js, holidays.js).
  * None of these touch a specific page; they only build or update elements
  * they are given.
  */

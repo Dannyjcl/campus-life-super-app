@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!--
-  map.html - Campus map: embedded OpenStreetMap view of the Millsaps campus
-  plus a list of campus spots filtered by category checkboxes and search.
-  The spot list is built by js/map.js from the SPOTS array in js/data.js.
+  map.html - Campus map: an embedded OpenStreetMap view of the Millsaps
+  campus. The map is an iframe from openstreetmap.org, so this page needs
+  no JavaScript of its own (js/main.js still runs the theme toggle).
 -->
 <html lang="en">
 <head>
@@ -65,43 +65,18 @@
   <main id="main-content" class="container py-4">
     <h1>Campus Map</h1>
 
-    <div class="map-layout">
-      <!-- Left column: category toggles, search, spot list -->
-      <section class="map-sidebar" aria-labelledby="spots-heading">
-        <h2 id="spots-heading" class="visually-hidden">Find a campus spot</h2>
-        <fieldset class="mb-3">
-          <legend class="h6">Show</legend>
-          <div class="chip-row">
-            <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="catStudy" checked><label class="form-check-label" for="catStudy">Study</label></div>
-            <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="catDining" checked><label class="form-check-label" for="catDining">Dining</label></div>
-            <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="catAthletics" checked><label class="form-check-label" for="catAthletics">Athletics</label></div>
-            <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="catGreek" checked><label class="form-check-label" for="catGreek">Greek</label></div>
-          </div>
-        </fieldset>
-        <label for="spotSearch" class="form-label mb-1">Search spots</label>
-        <input type="search" id="spotSearch" class="form-control mb-3" placeholder="Search spots by name&hellip;">
-        <!-- Result count, announced to screen readers when the filters change -->
-        <p id="spotCount" class="small fw-semibold mb-2" aria-live="polite"></p>
-        <!-- Spot list: built by js/map.js from the SPOTS array in js/data.js -->
-        <ul class="list-group spot-list" id="spotList">
-          <li class="list-group-item text-muted">Loading spots&hellip;</li>
-        </ul>
-      </section>
+    <p class="text-muted">Drag to move around the Millsaps College campus and use + / &minus; to zoom.</p>
 
-      <!-- Map area: OpenStreetMap's own embeddable map in an iframe.
-           No library or API key needed; the marker shows Millsaps College. -->
-      <section class="map-panel" aria-labelledby="map-heading">
-        <h2 id="map-heading" class="visually-hidden">Map of the Millsaps College campus</h2>
-        <iframe class="map-frame"
-                title="OpenStreetMap map of the Millsaps College campus in Jackson, MS"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=-90.1880%2C32.3165%2C-90.1715%2C32.3275&amp;layer=mapnik&amp;marker=32.3220%2C-90.1798"
-                loading="lazy"></iframe>
-        <p class="small text-muted mt-2 mb-0">
-          Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> &middot;
-          <a href="https://www.openstreetmap.org/?mlat=32.3220&amp;mlon=-90.1798#map=17/32.3220/-90.1798">View larger map</a>
-        </p>
-      </section>
-    </div>
+    <!-- OpenStreetMap's own embeddable map in an iframe. No library or API key
+         needed; the marker shows Millsaps College. -->
+    <iframe class="map-frame"
+            title="OpenStreetMap map of the Millsaps College campus in Jackson, MS"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-90.1880%2C32.3165%2C-90.1715%2C32.3275&amp;layer=mapnik&amp;marker=32.3220%2C-90.1798"
+            loading="lazy"></iframe>
+    <p class="small text-muted mt-2 mb-0">
+      Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> &middot;
+      <a href="https://www.openstreetmap.org/?mlat=32.3220&amp;mlon=-90.1798#map=17/32.3220/-90.1798">View larger map</a>
+    </p>
   </main>
 
   <!-- ===== FOOTER (identical on every page) ===== -->

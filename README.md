@@ -1,6 +1,6 @@
 # Campus Life Super App
 
-A one-stop website for Millsaps College students in Jackson, MS. Campus information is usually spread across separate places: the weather app, flyers and emails for events, the dining hall door for hours, and the school website for building locations. This app puts that everyday information on four simple pages that work on a phone or a laptop. You can check the live weather and forecast, find and save campus events, see which dining locations are open right now, count down to the next holiday break, and find study spots on a campus map.
+A one-stop website for Millsaps College students in Jackson, MS. Campus information is usually spread across separate places: the weather app, flyers and emails for events, the dining hall door for hours, and the school website for building locations. This app puts that everyday information on four simple pages that work on a phone or a laptop. You can check the live weather and forecast, find and save campus events, see which dining locations are open right now, count down to the next holiday break, and explore a campus map.
 
 Built as the final project for my Web Development course (Rize Education).
 
@@ -8,7 +8,7 @@ Built as the final project for my Web Development course (Rize Education).
 - **Repository:** https://github.com/Dannyjcl/campus-life-super-app
 - **Design:** wireframes are in [`docs/Campus_Life_Super_App_Wireframe.pdf`](docs/Campus_Life_Super_App_Wireframe.pdf)
 
-> Event, dining-hours and campus-spot data are **sample data** for the project, not the official Millsaps schedule. The weather and holiday data are live.
+> Event and dining-hours data are **sample data** for the project, not the official Millsaps schedule. The weather and holiday data are live.
 
 ## Screenshots
 
@@ -47,7 +47,7 @@ Dark mode:
 | Live dining status | Dining | Each location shows **OPEN** or **CLOSED**, when it closes or opens next, and today's hours, with a live clock. |
 | Meal filter | Dining | Click Breakfast, Lunch, Dinner or Late night to see which locations serve that meal. |
 | Weekly hours table | Dining | Mon–Fri, Saturday and Sunday hours for every location. |
-| Campus map + spot list | Map | Pan and zoom the map. Use the category checkboxes and search box to filter the list of campus spots. |
+| Campus map | Map | Drag to move around campus and use + / − to zoom. **View larger map** opens it on OpenStreetMap. |
 | Dark / light theme | All pages | Click **◐ Theme** in the header. Your choice is remembered on every page. |
 | Mobile menu | All pages | Under 768px wide, the navigation collapses into a ☰ menu button. |
 | Keyboard access | All pages | Press **Tab** first to reveal **Skip to main content**. Every control works with Tab, Enter and Space, with a visible focus ring. |
@@ -108,12 +108,12 @@ campus-life-super-app/
 ├── index.html          Home: weather, next meal, next holiday, highlights, quick links
 ├── events.html         Events: search, category chips, favorites, holidays sidebar
 ├── dining.html         Dining: live open/closed status, meal filter, weekly hours
-├── map.html            Map: OpenStreetMap embed + filterable campus spot list
+├── map.html            Map: embedded OpenStreetMap view of campus
 ├── css/
 │   └── style.css       Custom styles (loaded after Bootstrap), with a table of contents
 ├── js/
 │   ├── main.js         Entry point: the only <script> each page loads; starts every feature
-│   ├── data.js         Content: EVENTS, SPOTS and DINING sample data
+│   ├── data.js         Content: EVENTS and DINING sample data
 │   ├── utils.js        Shared helpers (el, parseLocalDate, setActiveChip)
 │   ├── theme.js        Dark/light theme toggle
 │   ├── home.js         Today's date, saved-event count, next-meal countdown
@@ -122,8 +122,7 @@ campus-life-super-app/
 │   ├── events.js       Event cards, search, category filter, favorites
 │   ├── favorites.js    Saves starred events in localStorage
 │   ├── dining.js       Meal filter, live status, weekly hours table
-│   ├── hours.js        Open/closed time calculations for dining
-│   └── map.js          Campus spot list filters
+│   └── hours.js        Open/closed time calculations for dining
 ├── images/             Campus photo, Millsaps crest and dining photos (JPG/PNG)
 ├── screenshots/        README screenshots
 ├── docs/               Wireframe PDF
@@ -133,7 +132,7 @@ campus-life-super-app/
 ## Future improvements
 
 - **Real data:** connect to an official Millsaps events calendar and dining-services feed instead of sample data.
-- **Interactive map markers:** put a marker on the map for every campus spot, and highlight the spot when you arrive from an event's "→ map" link (the link already passes `?spot=`).
+- **Campus building markers:** plot the library, academic buildings, dining locations and athletic fields on the map with a mapping library such as Leaflet, and highlight the right building when you arrive from an event's "→ map" link (the link already passes `?spot=`).
 - **Backend and accounts:** save favorites to a user account so they sync between phone and laptop.
 - **Daily menus:** show what is being served at each dining location.
 - **Event reminders:** a notification or calendar (.ics) download for saved events.

@@ -1,10 +1,10 @@
 /**
  * @file data.js - all of the app's content (sample entries, not an official
  * Millsaps schedule). Kept separate from the logic files after peer code
- * review: to add an event, a campus spot or dining hours, edit only this file.
+ * review: to add an event or change dining hours, edit only this file.
  *
  * Each array is exported; the modules that need one import it:
- *   EVENTS -> events.js, home.js     SPOTS -> map.js
+ *   EVENTS -> events.js, home.js
  *   DINING -> dining.js, home.js
  * Stored as plain JS arrays (not a .json file) so other modules can import
  * them directly with no extra network request.
@@ -32,21 +32,6 @@ export const EVENTS = [
   { id: 9, title: 'Return to Campus: Spring Classes Begin', category: 'Academic', date: '2027-01-11', location: 'Millsaps campus' }
 ];
 
-/* ==========================================================================
-   SPOTS - shown in the map.html spot list (category checkboxes + search)
-   Fields:
-     id        URL-safe name ("dining-hall")
-     name      shown in the list and matched by the search box
-     category  one of the checkbox groups: Study, Dining, Athletics, Greek
-   ========================================================================== */
-export const SPOTS = [
-  { id: 'millsaps-wilson-library', name: 'Millsaps-Wilson Library', category: 'Study' },
-  { id: 'ford-academic-complex',   name: 'Ford Academic Complex',   category: 'Study' },
-  { id: 'dining-hall',             name: 'Dining hall',             category: 'Dining' },
-  { id: 'cafe',                    name: 'Cafe',                    category: 'Dining' },
-  { id: 'harper-davis-field',      name: 'Harper Davis Field',      category: 'Athletics' },
-  { id: 'greek-houses',            name: 'Greek houses',            category: 'Greek' }
-];
 
 /* ==========================================================================
    DINING - hours for dining.html (live open/closed status, weekly table)

@@ -15,7 +15,7 @@
  * page. For example, initEvents() does nothing on the dining page.
  *
  * File map:
- *   data.js      content: EVENTS, SPOTS, DINING (sample data)
+ *   data.js      content: EVENTS, DINING (sample data)
  *   utils.js     shared helpers (el, parseLocalDate, setActiveChip)
  *   theme.js     dark/light toggle                     (all pages)
  *   home.js      date, saved count, meal countdown      (index.html)
@@ -25,7 +25,6 @@
  *   favorites.js saving starred events in localStorage
  *   dining.js    meal filter, live status, hours table  (dining.html)
  *   hours.js     open/closed time math for dining
- *   map.js       campus spot list                       (map.html)
  */
 
 import { initThemeToggle } from './theme.js';
@@ -33,7 +32,6 @@ import { initTodayDate, initSavedCount, initMealCountdown } from './home.js';
 import { initWeather } from './weather.js';
 import { initHolidays } from './holidays.js';
 import { initEvents } from './events.js';
-import { initSpotList } from './map.js';
 import { initMealFilter, initDiningStatus } from './dining.js';
 
 // Modules are deferred automatically, but waiting for DOMContentLoaded makes
@@ -46,7 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initWeather();
   initHolidays();
   initEvents();
-  initSpotList();
   initMealFilter();
   initDiningStatus();
 });
