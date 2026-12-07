@@ -1,67 +1,151 @@
 # Campus Life Super App
 
-A one-stop website for Millsaps College students (Jackson, MS): check the weather, find campus events, see dining options, and explore campus spots. Built as the final project for my Web Development course.
+A one-stop website for Millsaps College students in Jackson, MS. Campus information is usually spread across separate places: the weather app, flyers and emails for events, the dining hall door for hours, and the school website for building locations. This app puts that everyday information on four simple pages that work on a phone or a laptop. You can check the live weather and forecast, find and save campus events, see which dining locations are open right now, count down to the next holiday break, and find study spots on a campus map.
 
-**Status:** MVP (Part 2). Features marked *In progress* are planned for the final project.
+Built as the final project for my Web Development course (Rize Education).
 
-- Live site: `https://dannyjcl.github.io/campus-life-super-app/` (after GitHub Pages is enabled)
-- Design: wireframes are in [`docs/Campus_Life_Super_App_Wireframe.pdf`](docs/Campus_Life_Super_App_Wireframe.pdf)
+- **Live demo:** https://dannyjcl.github.io/campus-life-super-app/
+- **Repository:** https://github.com/Dannyjcl/campus-life-super-app
+- **Design:** wireframes are in [`docs/Campus_Life_Super_App_Wireframe.pdf`](docs/Campus_Life_Super_App_Wireframe.pdf)
+
+> Event, dining-hours and campus-spot data are **sample data** for the project, not the official Millsaps schedule. The weather and holiday data are live.
+
+## Screenshots
+
+| Desktop | Mobile |
+| --- | --- |
+| ![Home page on desktop with weather, next meal and highlights](screenshots/home-desktop.png) | ![Home page on a phone](screenshots/home-mobile.png) |
+| ![Events page with search, category chips and starred favorites](screenshots/events-desktop.png) | ![Events page on a phone](screenshots/events-mobile.png) |
+| ![Dining page with open/closed badges and weekly hours](screenshots/dining-desktop.png) | ![Campus map page on a phone](screenshots/map-mobile.png) |
+
+Dark mode:
+
+![Home page in dark mode](screenshots/home-dark.png)
 
 ## Technologies
 
-- HTML5 (semantic: `header`, `nav`, `main`, `section`, `footer`)
-- CSS3: Flexbox, custom properties (dark/light theme), media queries for tablet and mobile
-- [Bootstrap 5.3](https://getbootstrap.com/) via CDN
-- JavaScript (ES6+): `addEventListener`, DOM manipulation, `async`/`await` with `fetch`
-- [Open-Meteo](https://open-meteo.com/) weather API (no API key)
-
-## Pages
-
-| Page | File | What it does |
-| --- | --- | --- |
-| Home | `index.html` | Live Jackson, MS weather, next-meal card, highlights, quick links |
-| Events | `events.html` | Search and category filter over a list of campus events |
-| Dining | `dining.html` | Dining locations with a meal-type filter and weekly hours table |
-| Map | `map.html` | Campus spot list with category and search filters |
+| Technology | How it is used |
+| --- | --- |
+| **HTML5** | Semantic page structure (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`), one `h1` per page, labeled form controls, a real `<table>` for dining hours, and ARIA attributes such as `aria-live` and `aria-pressed` for accessibility. |
+| **CSS3** | Custom styles in `css/style.css`: Flexbox for most layouts, CSS Grid for the footer, CSS variables for the light and dark themes, and media queries for tablet (under 992px) and phone (under 768px). |
+| **Bootstrap 5.3** | Loaded from a CDN *before* `style.css`, so the custom rules can override it. Provides the grid, cards, buttons, badges, form styles, the collapsing mobile menu, and built-in dark mode through `data-bs-theme`. |
+| **JavaScript (ES6+)** | Vanilla JavaScript split into ES modules (`import`/`export`), using `const`/`let`, arrow functions, template literals, `async`/`await` with `fetch`, `AbortController` timeouts, event delegation and `localStorage`. No frameworks and no build step. |
+| **[Open-Meteo API](https://open-meteo.com/)** | Live current weather and a 3-day forecast for Jackson, MS. Free, no API key. |
+| **[Nager.Date API](https://date.nager.at/)** | Upcoming US public holidays, filtered to the ones observed in Mississippi. Free, no API key. |
+| **[OpenStreetMap](https://www.openstreetmap.org/)** | The campus map, embedded with OpenStreetMap's own embed page in an `<iframe>`. No library or key needed. |
 
 ## Features
 
-Working now:
+| Feature | Where | How to use it |
+| --- | --- | --- |
+| Live weather + 3-day forecast | Home | Loads automatically. If it fails, a friendly message and a **Try again** button appear. |
+| Next holiday / break countdown | Home, Events | Loads automatically, e.g. "Christmas Day · Fri, Dec 25 · in 18 days". The events page lists the next 5. |
+| Next-meal countdown | Home | Shows whether the dining hall is open and when it closes or opens next. Updates every 30 seconds. |
+| Event search | Events | Type in the search box to filter by event title or location as you type. |
+| Category filter | Events | Click a chip (Academic, Arts, Athletics, …). It combines with the search box. |
+| Favorite events | Events, Home | Click **☆** on an event to save it (it becomes **★**). Favorites stay after a reload, show in the **My favorites** sidebar, and are counted on the home page. Turn on **Favorites only** to see just those. |
+| Live dining status | Dining | Each location shows **OPEN** or **CLOSED**, when it closes or opens next, and today's hours, with a live clock. |
+| Meal filter | Dining | Click Breakfast, Lunch, Dinner or Late night to see which locations serve that meal. |
+| Weekly hours table | Dining | Mon–Fri, Saturday and Sunday hours for every location. |
+| Campus map + spot list | Map | Pan and zoom the map. Use the category checkboxes and search box to filter the list of campus spots. |
+| Dark / light theme | All pages | Click **◐ Theme** in the header. Your choice is remembered on every page. |
+| Mobile menu | All pages | Under 768px wide, the navigation collapses into a ☰ menu button. |
+| Keyboard access | All pages | Press **Tab** first to reveal **Skip to main content**. Every control works with Tab, Enter and Space, with a visible focus ring. |
 
-- Same responsive navigation bar on every page, with the current page highlighted and a hamburger menu on phones
-- Live weather for Jackson, MS (Open-Meteo) with a loading state and a friendly error message with a retry button
-- Events: live search box and category chips, rendered from a JavaScript array, with a result count
-- Dining: meal-type filter chips
-- Map page: spot list filtered by category checkboxes and name search
-- Dark/light theme toggle, saved in the browser
-- Accessibility basics: alt text, labeled inputs, visible focus outlines, skip link, `aria-live` regions
+### Error handling (both APIs)
 
-In progress (final project):
+Both API integrations follow the same steps:
+1. Show a loading message.
+2. Cancel the request after 8 seconds (`AbortController`).
+3. Check `response.ok`, because `fetch` does not fail on HTTP errors by itself.
+4. Validate the data shape before using it. For the weather, every field that gets displayed is type-checked.
+5. Show a friendly message and a **Try again** button if anything fails.
 
-- Interactive Leaflet / OpenStreetMap campus map with markers *(In progress)*
-- Nager.Date holidays API on Events and Home *(In progress; setup code and TODOs are in `js/script.js`)*
-- Favorite events saved with `localStorage` *(In progress)*
-- Live dining open/closed status and countdown from real hours *(In progress)*
-- Real event, dining and location data *(In progress; current entries are sample data)*
+Results are announced to screen readers through `aria-live="polite"` regions.
 
-## How to run
+## Setup (run it locally)
 
-No build step or install is needed.
+No install, build step or API keys are needed.
 
-1. Clone the repo: `git clone https://github.com/Dannyjcl/campus-life-super-app.git`
-2. Open `index.html` in a browser (double-click it), or serve the folder locally, e.g. `python -m http.server` and visit `http://localhost:8000`.
-3. An internet connection is required for Bootstrap (CDN) and the weather API.
+1. Clone the repository:
+   ```
+   git clone https://github.com/Dannyjcl/campus-life-super-app.git
+   ```
+2. Open the folder in **VS Code**.
+3. Install the **Live Server** extension (by Ritwick Dey) if you don't have it.
+4. Right-click `index.html` and choose **Open with Live Server**.
 
-## Project structure
+> **Use Live Server (or any local web server). Don't double-click the HTML files.** The JavaScript uses ES modules, and browsers block modules on pages opened as `file://`. Without a server the pages load, but nothing interactive works. A quick alternative is `python -m http.server` in the project folder, then visit http://localhost:8000.
+
+An internet connection is required for Bootstrap (CDN), the two APIs and the map.
+
+## Deployment (GitHub Pages)
+
+The site is static, so GitHub Pages hosts it as is:
+
+1. Push the code to the `main` branch on GitHub.
+2. In the repository, go to **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to *Deploy from a branch*, then pick **main** and **/ (root)** and click **Save**.
+4. After a minute or two the site is live at `https://<username>.github.io/campus-life-super-app/`. Every later push to `main` redeploys it automatically.
+
+All links, scripts, styles and images use **relative paths** (for example `css/style.css`, not `/css/style.css`), so they work under the `/campus-life-super-app/` sub-folder that GitHub Pages uses. File names are all lowercase, because GitHub Pages is case-sensitive.
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| Weather or holidays say "couldn't load" | Check your internet connection, then click **Try again**. A slow network gives up after 8 seconds. If it keeps failing, the API itself may be down for a moment. |
+| Nothing is interactive (no events, no weather) on your computer | You probably opened the file directly. Use **Open with Live Server** instead (see Setup). |
+| The live site doesn't show your latest change | GitHub Pages can take 1–2 minutes to redeploy. Then do a hard refresh: **Ctrl+Shift+R** (Windows) or **Cmd+Shift+R** (Mac). |
+| Favorites or theme don't stay after closing the browser | Private/incognito windows clear `localStorage` when closed. Use a normal window. |
+| The map area is blank | The map comes from openstreetmap.org. Check your connection, or some school and work networks block it. |
+| Something still looks broken | Open DevTools (F12) → **Console** and look for red errors. |
+
+## File structure
 
 ```
-index.html  events.html  dining.html  map.html
-css/style.css      custom styles (loaded after Bootstrap)
-js/script.js       all interactivity and API code
-images/            placeholder images
-docs/              wireframe PDF
+campus-life-super-app/
+├── index.html          Home: weather, next meal, next holiday, highlights, quick links
+├── events.html         Events: search, category chips, favorites, holidays sidebar
+├── dining.html         Dining: live open/closed status, meal filter, weekly hours
+├── map.html            Map: OpenStreetMap embed + filterable campus spot list
+├── css/
+│   └── style.css       Custom styles (loaded after Bootstrap), with a table of contents
+├── js/
+│   ├── main.js         Entry point: the only <script> each page loads; starts every feature
+│   ├── data.js         Content: EVENTS, SPOTS and DINING sample data
+│   ├── utils.js        Shared helpers (el, parseLocalDate, setActiveChip)
+│   ├── theme.js        Dark/light theme toggle
+│   ├── home.js         Today's date, saved-event count, next-meal countdown
+│   ├── weather.js      Open-Meteo weather API
+│   ├── holidays.js     Nager.Date holidays API
+│   ├── events.js       Event cards, search, category filter, favorites
+│   ├── favorites.js    Saves starred events in localStorage
+│   ├── dining.js       Meal filter, live status, weekly hours table
+│   ├── hours.js        Open/closed time calculations for dining
+│   └── map.js          Campus spot list filters
+├── images/             Placeholder images (SVG)
+├── screenshots/        README screenshots
+├── docs/               Wireframe PDF
+└── README.md
 ```
+
+## Future improvements
+
+- **Real data:** connect to an official Millsaps events calendar and dining-services feed instead of sample data.
+- **Interactive map markers:** put a marker on the map for every campus spot, and highlight the spot when you arrive from an event's "→ map" link (the link already passes `?spot=`).
+- **Backend and accounts:** save favorites to a user account so they sync between phone and laptop.
+- **Daily menus:** show what is being served at each dining location.
+- **Event reminders:** a notification or calendar (.ics) download for saved events.
+- **Real photos** of campus and dining locations to replace the placeholder images.
+- **Offline support:** a service worker so the last-loaded schedule works without signal.
 
 ## Credits
 
-Weather data by [Open-Meteo](https://open-meteo.com/). Student project, not an official Millsaps College site.
+- Weather data: [Open-Meteo](https://open-meteo.com/) (free, CC BY 4.0)
+- Holiday data: [Nager.Date](https://date.nager.at/) public holiday API
+- Map: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+- UI framework: [Bootstrap 5](https://getbootstrap.com/)
+- Peer code review: thanks to Jodi for suggesting the separate `data.js` file and the stronger weather data checks.
+
+Student project, not an official Millsaps College website.
