@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+  events.html - Campus events: search box, category chips, favorites (star
+  buttons + "Favorites only" switch) and upcoming holidays (Nager.Date API).
+  Event cards are built by js/events.js from the EVENTS array in js/data.js.
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -60,8 +65,9 @@
   <main id="main-content" class="container py-4">
     <h1>Campus Events</h1>
 
-    <!-- Search + filters (wired up with JavaScript in a later checkpoint) -->
-    <section class="filter-panel mb-3" aria-label="Search and filter events">
+    <!-- Search + filters (wired up in js/events.js) -->
+    <section class="filter-panel mb-3" aria-labelledby="filter-heading">
+      <h2 id="filter-heading" class="visually-hidden">Search and filter events</h2>
       <div class="filter-row">
         <div class="flex-grow-1">
           <label for="eventSearch" class="form-label mb-1">Search events</label>
@@ -83,44 +89,16 @@
     </section>
 
     <!-- Result count (announced to screen readers when it changes) -->
-    <p id="eventCount" class="fw-semibold" aria-live="polite">Showing 3 of 3 events</p>
+    <p id="eventCount" class="fw-semibold" aria-live="polite">Loading events&hellip;</p>
 
     <div class="row g-4">
-      <!-- Event cards. Placeholder cards for now; JS will render these from a data array. -->
-      <section class="col-lg-8" aria-label="Event list">
+      <!-- Event list: js/events.js builds one card per event in js/data.js.
+           A plain div (not a section) because it is only a layout column. -->
+      <div class="col-lg-8">
         <div id="eventList" class="event-grid">
-          <article class="card event-card">
-            <div class="card-body">
-              <div class="date-badge" aria-hidden="true"><span>NOV</span><strong>12</strong></div>
-              <div>
-                <span class="badge text-bg-primary">Academic</span>
-                <h2 class="h5 mt-1">Event title</h2>
-                <a href="map.html">&#128205; Location &rarr; map</a>
-              </div>
-            </div>
-          </article>
-          <article class="card event-card">
-            <div class="card-body">
-              <div class="date-badge" aria-hidden="true"><span>NOV</span><strong>14</strong></div>
-              <div>
-                <span class="badge text-bg-primary">Arts</span>
-                <h2 class="h5 mt-1">Event title</h2>
-                <a href="map.html">&#128205; Location &rarr; map</a>
-              </div>
-            </div>
-          </article>
-          <article class="card event-card">
-            <div class="card-body">
-              <div class="date-badge" aria-hidden="true"><span>NOV</span><strong>15</strong></div>
-              <div>
-                <span class="badge text-bg-primary">Athletics</span>
-                <h2 class="h5 mt-1">Event title</h2>
-                <a href="map.html">&#128205; Location &rarr; map</a>
-              </div>
-            </div>
-          </article>
+          <p class="text-muted">Loading events&hellip;</p>
         </div>
-      </section>
+      </div>
 
       <!-- Sidebar: holidays (js/holidays.js) + favorites (js/events.js) -->
       <aside class="col-lg-4" aria-label="Holidays and favorites">
@@ -156,7 +134,7 @@
       </div>
       <div>
         <h2 class="h6">Data credits</h2>
-        <p class="mb-0">Open-Meteo &middot; Nager.Date &middot; OpenStreetMap / Leaflet</p>
+        <p class="mb-0">Open-Meteo &middot; Nager.Date &middot; OpenStreetMap</p>
       </div>
       <div>
         <p class="mb-0 small">Student project, not an official Millsaps site.</p>

@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+  map.html - Campus map: embedded OpenStreetMap view of the Millsaps campus
+  plus a list of campus spots filtered by category checkboxes and search.
+  The spot list is built by js/map.js from the SPOTS array in js/data.js.
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -62,7 +67,8 @@
 
     <div class="map-layout">
       <!-- Left column: category toggles, search, spot list -->
-      <section class="map-sidebar" aria-label="Campus spots">
+      <section class="map-sidebar" aria-labelledby="spots-heading">
+        <h2 id="spots-heading" class="visually-hidden">Find a campus spot</h2>
         <fieldset class="mb-3">
           <legend class="h6">Show</legend>
           <div class="chip-row">
@@ -74,21 +80,24 @@
         </fieldset>
         <label for="spotSearch" class="form-label mb-1">Search spots</label>
         <input type="search" id="spotSearch" class="form-control mb-3" placeholder="Search spots by name&hellip;">
-        <!-- Placeholder spot list; filtering is In progress -->
+        <!-- Spot list: built by js/map.js from the SPOTS array in js/data.js -->
         <ul class="list-group spot-list" id="spotList">
-          <li class="list-group-item"><span class="badge text-bg-primary me-2">Study</span>Library</li>
-          <li class="list-group-item"><span class="badge text-bg-success me-2">Dining</span>Dining hall</li>
-          <li class="list-group-item"><span class="badge text-bg-warning me-2">Athletics</span>Harper Davis Field</li>
+          <li class="list-group-item text-muted">Loading spots&hellip;</li>
         </ul>
       </section>
 
-      <!-- Map area: Leaflet + OpenStreetMap goes here (In progress) -->
-      <section class="map-panel" aria-label="Interactive campus map">
-        <!-- TODO: initialize Leaflet here, centered on Millsaps (32.3205, -90.1780) -->
-        <div id="map" class="map-placeholder" role="img" aria-label="Placeholder for the interactive campus map">
-          <p class="mb-0">Interactive map coming soon <span class="badge text-bg-secondary">In progress</span></p>
-        </div>
-        <p class="small text-muted mt-2 mb-0">Map data &copy; OpenStreetMap contributors (once the map is added).</p>
+      <!-- Map area: OpenStreetMap's own embeddable map in an iframe.
+           No library or API key needed; the marker shows Millsaps College. -->
+      <section class="map-panel" aria-labelledby="map-heading">
+        <h2 id="map-heading" class="visually-hidden">Map of the Millsaps College campus</h2>
+        <iframe class="map-frame"
+                title="OpenStreetMap map of the Millsaps College campus in Jackson, MS"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-90.1880%2C32.3165%2C-90.1715%2C32.3275&amp;layer=mapnik&amp;marker=32.3220%2C-90.1798"
+                loading="lazy"></iframe>
+        <p class="small text-muted mt-2 mb-0">
+          Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> &middot;
+          <a href="https://www.openstreetmap.org/?mlat=32.3220&amp;mlon=-90.1798#map=17/32.3220/-90.1798">View larger map</a>
+        </p>
       </section>
     </div>
   </main>
@@ -103,7 +112,7 @@
       </div>
       <div>
         <h2 class="h6">Data credits</h2>
-        <p class="mb-0">Open-Meteo &middot; Nager.Date &middot; OpenStreetMap / Leaflet</p>
+        <p class="mb-0">Open-Meteo &middot; Nager.Date &middot; OpenStreetMap</p>
       </div>
       <div>
         <p class="mb-0 small">Student project, not an official Millsaps site.</p>

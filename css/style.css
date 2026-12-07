@@ -271,15 +271,13 @@ input:focus-visible,
   overflow-y: auto;
 }
 
-.map-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 420px;
-  border: 2px dashed var(--bs-border-color);
+/* Embedded OpenStreetMap iframe fills the map column */
+.map-frame {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: 1px solid var(--bs-border-color);
   border-radius: .5rem;
-  background: var(--bs-tertiary-bg);
-  text-align: center;
 }
 
 /* ---------- 8. Footer ---------- */
@@ -309,8 +307,8 @@ input:focus-visible,
     flex-basis: 260px;
   }
 
-  .map-placeholder {
-    min-height: 340px;
+  .map-frame {
+    height: 340px;
   }
 }
 
@@ -370,8 +368,8 @@ input:focus-visible,
     flex-basis: auto;
   }
 
-  .map-placeholder {
-    min-height: 280px;
+  .map-frame {
+    height: 280px;
   }
 
   .spot-list {

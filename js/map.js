@@ -12,8 +12,8 @@ const SPOT_BADGE = {
 };
 
 /* ==========================================================================
-   6. MAP PAGE: filterable spot list (category checkboxes + name search)
-   The Leaflet map itself is In progress; this list will drive its markers.
+   MAP PAGE: filterable spot list (category checkboxes + name search)
+   The map itself is an OpenStreetMap iframe in map.html (no JS needed).
    ========================================================================== */
 export function initSpotList() {
   const list = document.getElementById('spotList');

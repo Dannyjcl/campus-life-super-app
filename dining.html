@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+  dining.html - Dining locations: live clock, OPEN/CLOSED status, today's
+  hours, meal-type filter and a weekly hours table.
+  Hours come from the DINING array in js/data.js (sample hours); the status
+  logic is in js/hours.js and the page code in js/dining.js.
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -75,7 +81,7 @@
 
     <!-- One card per dining location. data-location matches an id in DINING (js/data.js);
          js/dining.js fills in the badge, status line and today's hours. -->
-    <section class="row g-4 mb-5" aria-label="Dining locations">
+    <div class="row g-4 mb-5">
       <article class="col-md-6 col-lg-4 dining-card" data-meals="breakfast lunch dinner" data-location="dining-hall">
         <div class="card h-100">
           <img src="images/dining-hall.svg" class="card-img-top" alt="Placeholder image of the dining hall" width="600" height="300">
@@ -112,7 +118,7 @@
           </div>
         </div>
       </article>
-    </section>
+    </div>
 
     <!-- Weekly hours: a real table with header cells for accessibility -->
     <section aria-labelledby="hours-heading">
@@ -140,7 +146,7 @@
       </div>
       <div>
         <h2 class="h6">Data credits</h2>
-        <p class="mb-0">Open-Meteo &middot; Nager.Date &middot; OpenStreetMap / Leaflet</p>
+        <p class="mb-0">Open-Meteo &middot; Nager.Date &middot; OpenStreetMap</p>
       </div>
       <div>
         <p class="mb-0 small">Student project, not an official Millsaps site.</p>
