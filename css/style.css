@@ -1,29 +1,56 @@
 /* ==========================================================================
-   Campus Life Super App - custom styles
-   Loaded AFTER Bootstrap 5, so these rules override Bootstrap defaults.
-   Layout: Flexbox. Breakpoints: tablet (<= 991.98px) and mobile (<= 767.98px),
-   matching Bootstrap's lg and md breakpoints.
+   Campus Life Super App - custom styles (css/style.css)
+   Loaded AFTER Bootstrap 5 on every page, so these rules can override
+   Bootstrap's defaults.
+
+   Layout tools: Flexbox for most rows (header, cards, filters, map page)
+   and CSS Grid for the footer.
+
+   Breakpoints match Bootstrap's so both systems switch at the same widths:
+     - max-width: 991.98px  -> tablets AND phones (below Bootstrap "lg")
+     - max-width: 767.98px  -> phones only (below Bootstrap "md")
+   The phone block comes last, so on a phone both blocks apply and the phone
+   rules win where they overlap.
+
+   CONTENTS
+     1. Theme colors (CSS variables, light + dark)
+     2. Base: page frame, links, focus ring, skip link
+     3. Bootstrap overrides: brand-colored buttons and badges
+     4. Header + navigation
+     5. Home page (banner, highlight cards, quick links)
+     6. Weather widget
+     7. Events page (filters, chips, event cards, favorites)
+     8. Map page
+     9. Footer
+    10. Responsive: tablet and phone
+    11. Reduced motion
    ========================================================================== */
 
+
 /* ---------- 1. Theme colors (CSS variables) ----------
-   Light theme is the default; Bootstrap's data-bs-theme="dark" attribute
-   (set on <html> by js/theme.js) swaps in the dark values below. */
+   Light theme is the default. js/theme.js sets data-bs-theme="dark" on
+   <html>, which makes Bootstrap switch to dark colors and swaps in our
+   dark values below. Contrast ratios are against the page background. */
 :root {
   --brand: #4b2e83;        /* Millsaps-style purple */
-  --brand-dark: #3a2266;
+  --brand-dark: #3a2266;   /* button hover */
+  --accent: #f0a500;       /* orange: active nav underline, focus ring */
   --header-bg: #4b2e83;
-  --link: #4b2e83;         /* purple on white: contrast about 10:1 */
+  --link: #4b2e83;         /* purple on white: 10.4:1 */
   --card-hover-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
 }
 
 [data-bs-theme="dark"] {
   --header-bg: #2b1a52;
-  --link: #c4b0f0;         /* light purple on dark: contrast about 9:1 */
+  --link: #c4b0f0;         /* light purple on dark: 7.9:1 */
   --card-hover-shadow: 0 .5rem 1rem rgba(0, 0, 0, .6);
 }
 
-/* ---------- 2. Base / page frame ----------
-   Flex column + min-height keeps the footer at the bottom of short pages. */
+
+/* ---------- 2. Base ---------- */
+
+/* Page frame: a flex column with min-height 100vh, so <main> can grow and
+   push the footer to the bottom of short pages */
 body {
   display: flex;
   flex-direction: column;
@@ -31,7 +58,7 @@ body {
 }
 
 main {
-  flex: 1;                 /* main grows to fill the space between header and footer */
+  flex: 1;
   width: 100%;
 }
 
@@ -53,12 +80,21 @@ input:focus-visible,
 .form-control:focus-visible,
 .form-check-input:focus-visible,
 .navbar-toggler:focus-visible {
-  outline: 3px solid #f0a500;
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
   box-shadow: 0 0 0 2px #1a1a1a;
 }
 
-/* Skip link sits at the top and appears only when focused */
+/* Card images (dining page): the width/height attributes in the HTML reserve
+   space while the image loads, but Bootstrap's .card-img-top only sets the
+   width. Without height: auto the 300px height stays fixed as the card gets
+   narrower, which adds empty bands above and below the picture. */
+.card-img-top {
+  height: auto;
+}
+
+/* Skip link: Bootstrap's .visually-hidden-focusable hides it until it gets
+   keyboard focus; these rules place it in the top-left corner when shown */
 .skip-link {
   position: absolute;
   top: .5rem;
@@ -70,7 +106,10 @@ input:focus-visible,
   border-radius: .25rem;
 }
 
-/* ---------- 3. Bootstrap overrides: brand colors ---------- */
+
+/* ---------- 3. Bootstrap overrides: brand colors ----------
+   Bootstrap 5.3 buttons read their colors from --bs-btn-* variables, so
+   changing the variables recolors every state (normal, hover, active). */
 .btn-primary {
   --bs-btn-bg: var(--brand);
   --bs-btn-border-color: var(--brand);
@@ -102,11 +141,15 @@ input:focus-visible,
   --bs-btn-active-color: #fff;
 }
 
+/* Bootstrap marks its .text-bg-* colors !important, so ours must be too */
 .text-bg-primary {
   background-color: var(--brand) !important;
 }
 
-/* ---------- 4. Header + navigation (Flexbox via Bootstrap navbar) ---------- */
+
+/* ---------- 4. Header + navigation ----------
+   Bootstrap's navbar already lays out the brand and links with Flexbox;
+   these rules only set colors and the active-page highlight. */
 .site-header {
   background: var(--header-bg);
 }
@@ -126,11 +169,11 @@ input:focus-visible,
   text-decoration: underline;
 }
 
-/* Active-page highlight */
+/* Current page: bold with an orange underline (aria-current="page" in the HTML) */
 .site-header .nav-link.active {
   color: #fff;
   font-weight: 700;
-  border-bottom: 3px solid #f0a500;
+  border-bottom: 3px solid var(--accent);
 }
 
 /* The hamburger icon is dark by default; invert it to show on the purple bar */
@@ -142,15 +185,32 @@ input:focus-visible,
   filter: invert(1);
 }
 
+
 /* ---------- 5. Home page ---------- */
 .banner-img {
   width: 100%;
   height: 100%;
   min-height: 200px;
-  object-fit: cover;
+  object-fit: cover;       /* fill the box without stretching the image */
 }
 
-/* Quick links: a flex row that wraps; buttons share the space evenly */
+/* Highlight cards lift on mouse hover. (Keyboard focus uses the focus ring
+   from section 2 instead, so it is not listed here.) */
+.highlight-card {
+  transition: box-shadow .15s ease-in-out;
+}
+
+.highlight-card:hover {
+  box-shadow: var(--card-hover-shadow);
+}
+
+.highlight-thumb {
+  border-radius: .5rem;
+  flex-shrink: 0;          /* keep the thumbnail 64px wide when text wraps */
+}
+
+/* Quick links: a wrapping flex row; each button grows from 200px wide, so
+   there are 4 across on desktop and they wrap on narrower screens */
 .quick-links {
   display: flex;
   flex-wrap: wrap;
@@ -161,21 +221,8 @@ input:focus-visible,
   flex: 1 1 200px;
 }
 
-.highlight-card {
-  transition: box-shadow .15s ease-in-out;
-}
 
-.highlight-card:hover,
-.highlight-card:focus-visible {
-  box-shadow: var(--card-hover-shadow);
-}
-
-.highlight-thumb {
-  border-radius: .5rem;
-  flex-shrink: 0;
-}
-
-/* ---------- 5b. Weather widget (rendered by JS) ---------- */
+/* ---------- 6. Weather widget (built by js/weather.js) ---------- */
 .weather-current {
   font-size: 1.25rem;
 }
@@ -185,7 +232,7 @@ input:focus-visible,
   margin-right: .5rem;
 }
 
-/* 3-day forecast: equal-width flex tiles */
+/* 3-day forecast: three equal-width flex tiles */
 .forecast-row {
   display: flex;
   gap: .75rem;
@@ -205,8 +252,10 @@ input:focus-visible,
   margin-right: 0;
 }
 
-/* ---------- 6. Events page ---------- */
-/* Search box and favorites switch sit side by side */
+
+/* ---------- 7. Events page ---------- */
+
+/* Search box and "Favorites only" switch side by side */
 .filter-row {
   display: flex;
   align-items: flex-end;
@@ -214,11 +263,12 @@ input:focus-visible,
 }
 
 .favorites-toggle {
-  padding-bottom: .4rem;
+  padding-bottom: .4rem;   /* line the switch up with the bottom of the search box */
   white-space: nowrap;
 }
 
-/* Category chips (also used on the Dining page) */
+/* Row of filter chips (category chips here, meal chips on the dining page,
+   checkboxes on the map page) */
 .chip-row {
   display: flex;
   flex-wrap: wrap;
@@ -226,7 +276,8 @@ input:focus-visible,
   gap: .5rem;
 }
 
-/* Event cards: flex-wrap grid, two per row on desktop */
+/* Event cards: a wrapping flex row, two cards per row on desktop
+   (each card is 50% wide minus half of the 1rem gap) */
 .event-grid {
   display: flex;
   flex-wrap: wrap;
@@ -238,17 +289,11 @@ input:focus-visible,
   min-width: 260px;
 }
 
+/* Inside a card: date badge | title + details | star button */
 .event-card .card-body {
   display: flex;
   align-items: center;
   gap: 1rem;
-}
-
-/* Favorite star button: Bootstrap's grey (#6c757d) is only 3.3:1 on the dark
-   card background, so use a lighter grey in dark mode (7.4:1) */
-[data-bs-theme="dark"] .fav-btn {
-  --bs-btn-color: #adb5bd;
-  --bs-btn-border-color: #adb5bd;
 }
 
 /* Calendar-style date badge */
@@ -259,7 +304,7 @@ input:focus-visible,
   min-width: 3.5rem;
   padding: .4rem .5rem;
   background: var(--brand);
-  color: #fff;
+  color: #fff;             /* white on purple: 10.4:1 */
   border-radius: .5rem;
   line-height: 1.1;
 }
@@ -268,8 +313,16 @@ input:focus-visible,
   font-size: 1.5rem;
 }
 
-/* ---------- 7. Map page ---------- */
-/* Sidebar + map side by side */
+/* Favorite star button: Bootstrap's grey (#6c757d) is only 3.3:1 on the dark
+   card background, so use a lighter grey in dark mode (7.4:1) */
+[data-bs-theme="dark"] .fav-btn {
+  --bs-btn-color: #adb5bd;
+  --bs-btn-border-color: #adb5bd;
+}
+
+
+/* ---------- 8. Map page ----------
+   Sidebar (fixed 320px) and map (takes the rest) side by side */
 .map-layout {
   display: flex;
   gap: 1.5rem;
@@ -285,6 +338,7 @@ input:focus-visible,
   min-width: 0;            /* lets the flex child shrink instead of overflowing */
 }
 
+/* The spot list scrolls inside its box instead of making the page longer */
 .spot-list {
   max-height: 360px;
   overflow-y: auto;
@@ -299,24 +353,30 @@ input:focus-visible,
   border-radius: .5rem;
 }
 
-/* ---------- 8. Footer ---------- */
+
+/* ---------- 9. Footer ----------
+   CSS Grid: auto-fit makes as many 200px+ columns as fit in the row, so the
+   three footer blocks sit side by side on wide screens and stack into one
+   column on phones without needing a media query. */
 .site-footer {
   background: var(--bs-tertiary-bg);
   border-top: 1px solid var(--bs-border-color);
 }
 
 .footer-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.5rem;
 }
 
+
 /* ==========================================================================
-   RESPONSIVE: TABLET (768px - 991px)
-   Bootstrap already stacks the banner above the weather card here; we narrow
-   the map sidebar and tighten spacing so the two columns still fit.
+   10. RESPONSIVE
    ========================================================================== */
+
+/* ----- Tablets and phones (under 992px) -----
+   Bootstrap already stacks the home banner above the weather card here.
+   We shrink the heading, narrow the map sidebar and shorten the map. */
 @media (max-width: 991.98px) {
   h1 {
     font-size: 1.9rem;
@@ -331,19 +391,18 @@ input:focus-visible,
   }
 }
 
-/* ==========================================================================
-   RESPONSIVE: MOBILE (under 768px)
-   Hamburger menu (Bootstrap), everything in one column, tap targets >= 44px.
-   ========================================================================== */
+/* ----- Phones (under 768px) -----
+   Bootstrap shows the hamburger menu here. Everything goes to one column
+   and tap targets grow to at least 44px tall (WCAG touch-target guidance). */
 @media (max-width: 767.98px) {
   h1 {
     font-size: 1.6rem;
   }
 
-  /* Bigger tap targets in the opened menu and on buttons */
+  /* Bigger tap targets in the opened menu and on every button
+     (filter chips and star buttons are .btn too) */
   .site-header .nav-link,
-  .btn,
-  .chip {
+  .btn {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
@@ -353,9 +412,10 @@ input:focus-visible,
     padding: .75rem .5rem;
   }
 
+  /* In the stacked menu, mark the current page with a left bar instead */
   .site-header .nav-link.active {
     border-bottom: 0;
-    border-left: 4px solid #f0a500;
+    border-left: 4px solid var(--accent);
     padding-left: .75rem;
   }
 
@@ -365,7 +425,7 @@ input:focus-visible,
     justify-content: center;
   }
 
-  /* Search + favorites stack */
+  /* Search box and favorites switch stack */
   .filter-row {
     flex-direction: column;
     align-items: stretch;
@@ -395,14 +455,15 @@ input:focus-visible,
     max-height: 240px;
   }
 
-  /* Footer collapses to a short stack */
   .footer-grid {
-    flex-direction: column;
     gap: .75rem;
   }
 }
 
-/* Respect users who prefer less motion */
+
+/* ---------- 11. Reduced motion ----------
+   Turn off the card hover animation for users who ask their system for
+   less motion */
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
