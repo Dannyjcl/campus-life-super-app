@@ -124,7 +124,7 @@ campus-life-super-app/
 │   ├── dining.js       Meal filter, live status, weekly hours table
 │   ├── hours.js        Open/closed time calculations for dining
 │   └── map.js          Campus spot list filters
-├── images/             Placeholder images (SVG)
+├── images/             Campus photo, Millsaps crest and dining photos (JPG/PNG)
 ├── screenshots/        README screenshots
 ├── docs/               Wireframe PDF
 └── README.md
@@ -137,7 +137,7 @@ campus-life-super-app/
 - **Backend and accounts:** save favorites to a user account so they sync between phone and laptop.
 - **Daily menus:** show what is being served at each dining location.
 - **Event reminders:** a notification or calendar (.ics) download for saved events.
-- **Real photos** of campus and dining locations to replace the placeholder images.
+- **Real photos** of the actual Millsaps dining locations (the dining cards use public-domain stock photos for now).
 - **Offline support:** a service worker so the last-loaded schedule works without signal.
 
 ## Credits
@@ -146,6 +146,11 @@ campus-life-super-app/
 - Holiday data: [Nager.Date](https://date.nager.at/) public holiday API
 - Map: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 - UI framework: [Bootstrap 5](https://getbootstrap.com/)
+- Campus photo and crest: Millsaps College (used for this student project only)
+- Dining photos (all public domain, CC0, via Wikimedia Commons):
+  [salad bar](https://commons.wikimedia.org/wiki/File:Salad-bar-2094459_1920.jpg) by HNBS,
+  [cappuccino](https://commons.wikimedia.org/wiki/File:Latte_art_on_cappuccino_(Unsplash).jpg) by Drew Coffman,
+  [food display case](https://commons.wikimedia.org/wiki/File:Food_display_case_at_the_counter_of_French_Coffee_Shop,_Dieppe_2026-05-11.jpg) by Onthewings
 - Peer code review: thanks to Jodi for suggesting the separate `data.js` file and the stronger weather data checks.
 
 Student project, not an official Millsaps College website.
