@@ -10,12 +10,12 @@
 // page and returns early if not, so it is safe to call all of them everywhere.
 
 import { initThemeToggle } from './theme.js';
-import { initTodayDate, initSavedCount } from './home.js';
+import { initTodayDate, initSavedCount, initMealCountdown } from './home.js';
 import { initWeather } from './weather.js';
 import { initHolidays } from './holidays.js';
 import { initEvents } from './events.js';
 import { initSpotList } from './map.js';
-import { initMealFilter } from './dining.js';
+import { initMealFilter, initDiningStatus } from './dining.js';
 
 // Modules are deferred automatically, but waiting for DOMContentLoaded makes
 // the "HTML is ready" guarantee explicit.
@@ -23,9 +23,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initTodayDate();
   initSavedCount();
+  initMealCountdown();
   initWeather();
   initHolidays();
   initEvents();
   initSpotList();
   initMealFilter();
+  initDiningStatus();
 });

@@ -59,7 +59,9 @@
   <!-- ===== MAIN CONTENT ===== -->
   <main id="main-content" class="container py-4">
     <h1>Dining</h1>
-    <p id="diningClock" class="text-muted">Live clock and open/closed status <span class="badge text-bg-secondary">In progress</span></p>
+    <!-- js/dining.js fills in the clock and refreshes it every 30 seconds -->
+    <p class="text-muted">Now: <span id="diningClock">loading&hellip;</span>.
+      Hours shown are sample hours, not the official Millsaps schedule.</p>
 
     <!-- Meal-type filter chips -->
     <div class="chip-row mb-4" role="group" aria-label="Show meal" id="mealChips">
@@ -71,43 +73,41 @@
       <button type="button" class="btn btn-sm btn-outline-primary chip" data-meal="late-night" aria-pressed="false">Late night</button>
     </div>
 
-    <!-- One card per dining location (placeholder hours until dining data is added) -->
+    <!-- One card per dining location. data-location matches an id in DINING (js/data.js);
+         js/dining.js fills in the badge, status line and today's hours. -->
     <section class="row g-4 mb-5" aria-label="Dining locations">
-      <article class="col-md-6 col-lg-4 dining-card" data-meals="breakfast lunch dinner">
+      <article class="col-md-6 col-lg-4 dining-card" data-meals="breakfast lunch dinner" data-location="dining-hall">
         <div class="card h-100">
           <img src="images/dining-hall.svg" class="card-img-top" alt="Placeholder image of the dining hall" width="600" height="300">
           <div class="card-body">
-            <h2 class="h5">Dining hall <span class="badge text-bg-success">OPEN</span></h2>
-            <p class="small text-muted">Closes in 1h 20m (sample status)</p>
+            <h2 class="h5">Dining hall <span class="badge status-badge text-bg-secondary">&hellip;</span></h2>
+            <p class="small text-muted status-text">Checking hours&hellip;</p>
             <h3 class="h6">Today&rsquo;s hours</h3>
-            <ul class="small"><li>Breakfast</li><li>Lunch</li><li>Dinner</li></ul>
-            <p class="small mb-2"><strong>Menu:</strong> coming soon</p>
+            <ul class="small today-hours"></ul>
             <a href="map.html">View on map &rarr;</a>
           </div>
         </div>
       </article>
-      <article class="col-md-6 col-lg-4 dining-card" data-meals="lunch dinner">
+      <article class="col-md-6 col-lg-4 dining-card" data-meals="lunch dinner" data-location="cafe">
         <div class="card h-100">
           <img src="images/cafe.svg" class="card-img-top" alt="Placeholder image of the cafe" width="600" height="300">
           <div class="card-body">
-            <h2 class="h5">Cafe <span class="badge text-bg-secondary">CLOSED</span></h2>
-            <p class="small text-muted">Opens at 5:00 PM (sample status)</p>
+            <h2 class="h5">Cafe <span class="badge status-badge text-bg-secondary">&hellip;</span></h2>
+            <p class="small text-muted status-text">Checking hours&hellip;</p>
             <h3 class="h6">Today&rsquo;s hours</h3>
-            <ul class="small"><li>Lunch</li><li>Dinner</li></ul>
-            <p class="small mb-2"><strong>Menu:</strong> coming soon</p>
+            <ul class="small today-hours"></ul>
             <a href="map.html">View on map &rarr;</a>
           </div>
         </div>
       </article>
-      <article class="col-md-6 col-lg-4 dining-card" data-meals="breakfast late-night">
+      <article class="col-md-6 col-lg-4 dining-card" data-meals="breakfast late-night" data-location="grab-and-go">
         <div class="card h-100">
           <img src="images/grab-and-go.svg" class="card-img-top" alt="Placeholder image of the grab and go counter" width="600" height="300">
           <div class="card-body">
-            <h2 class="h5">Grab &amp; go <span class="badge text-bg-secondary">CLOSED</span></h2>
-            <p class="small text-muted">Opens tomorrow 7:30 AM (sample status)</p>
+            <h2 class="h5">Grab &amp; go <span class="badge status-badge text-bg-secondary">&hellip;</span></h2>
+            <p class="small text-muted status-text">Checking hours&hellip;</p>
             <h3 class="h6">Today&rsquo;s hours</h3>
-            <ul class="small"><li>Breakfast</li><li>Late night</li></ul>
-            <p class="small mb-2"><strong>Menu:</strong> coming soon</p>
+            <ul class="small today-hours"></ul>
             <a href="map.html">View on map &rarr;</a>
           </div>
         </div>
@@ -119,15 +119,12 @@
       <h2 id="hours-heading" class="h4">Weekly hours</h2>
       <div class="table-responsive">
         <table class="table table-striped align-middle">
-          <caption class="visually-hidden">Weekly hours by dining location (placeholder times)</caption>
+          <caption class="visually-hidden">Weekly hours by dining location (sample hours)</caption>
           <thead>
             <tr><th scope="col">Location</th><th scope="col">Mon&ndash;Fri</th><th scope="col">Saturday</th><th scope="col">Sunday</th></tr>
           </thead>
-          <tbody>
-            <tr><th scope="row">Dining hall</th><td>hh:mm &ndash; hh:mm</td><td>hh:mm &ndash; hh:mm</td><td>hh:mm &ndash; hh:mm</td></tr>
-            <tr><th scope="row">Cafe</th><td>hh:mm &ndash; hh:mm</td><td>hh:mm &ndash; hh:mm</td><td>Closed</td></tr>
-            <tr><th scope="row">Grab &amp; go</th><td>hh:mm &ndash; hh:mm</td><td>hh:mm &ndash; hh:mm</td><td>hh:mm &ndash; hh:mm</td></tr>
-          </tbody>
+          <!-- Rows are built by js/dining.js from the DINING data -->
+          <tbody id="hoursTableBody"></tbody>
         </table>
       </div>
     </section>

@@ -33,3 +33,63 @@ export const SPOTS = [
   { id: 'harper-davis-field',      name: 'Harper Davis Field',      category: 'Athletics' },
   { id: 'greek-houses',            name: 'Greek houses',            category: 'Greek' }
 ];
+
+/* ==========================================================================
+   DINING - hours for dining.html (live open/closed status, weekly table)
+   and the "Next meal" card on index.html.
+   SAMPLE HOURS, not the official Millsaps schedule.
+   Times are 24-hour "HH:MM" strings; an empty list means closed all day.
+   Each location's meal names must match its data-meals attribute in
+   dining.html so the meal filter chips stay accurate.
+   ========================================================================== */
+export const DINING = [
+  {
+    id: 'dining-hall',
+    name: 'Dining hall',
+    hours: {
+      weekday: [
+        { meal: 'Breakfast', open: '07:00', close: '09:30' },
+        { meal: 'Lunch', open: '11:00', close: '14:00' },
+        { meal: 'Dinner', open: '17:00', close: '19:30' }
+      ],
+      saturday: [
+        { meal: 'Lunch', open: '10:30', close: '13:30' },
+        { meal: 'Dinner', open: '17:00', close: '19:00' }
+      ],
+      sunday: [
+        { meal: 'Lunch', open: '10:30', close: '13:30' },
+        { meal: 'Dinner', open: '17:00', close: '19:00' }
+      ]
+    }
+  },
+  {
+    id: 'cafe',
+    name: 'Cafe',
+    hours: {
+      weekday: [
+        { meal: 'Lunch', open: '11:00', close: '14:00' },
+        { meal: 'Dinner', open: '17:00', close: '20:00' }
+      ],
+      saturday: [
+        { meal: 'Lunch', open: '11:00', close: '14:00' }
+      ],
+      sunday: []
+    }
+  },
+  {
+    id: 'grab-and-go',
+    name: 'Grab & go',
+    hours: {
+      weekday: [
+        { meal: 'Breakfast', open: '07:30', close: '10:00' },
+        { meal: 'Late night', open: '21:00', close: '23:30' }
+      ],
+      saturday: [
+        { meal: 'Late night', open: '21:00', close: '23:30' }
+      ],
+      sunday: [
+        { meal: 'Late night', open: '21:00', close: '23:30' }
+      ]
+    }
+  }
+];
