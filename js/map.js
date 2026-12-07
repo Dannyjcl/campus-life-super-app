@@ -1,9 +1,14 @@
-// Campus Life Super App - map page: filterable list of campus spots
+/**
+ * @file map.js - map page (map.html): the list of campus spots, filtered by
+ * the category checkboxes and the search box.
+ * The map itself is an OpenStreetMap iframe in map.html and needs no
+ * JavaScript.
+ */
 
 import { SPOTS } from './data.js';
 import { el } from './utils.js';
 
-// Bootstrap badge color for each spot category
+/** Bootstrap badge color class for each spot category. */
 const SPOT_BADGE = {
   Study: 'text-bg-primary',
   Dining: 'text-bg-success',
@@ -11,17 +16,19 @@ const SPOT_BADGE = {
   Greek: 'text-bg-info'
 };
 
-/* ==========================================================================
-   MAP PAGE: filterable spot list (category checkboxes + name search)
-   The map itself is an OpenStreetMap iframe in map.html (no JS needed).
-   ========================================================================== */
+/**
+ * Build the spot list and keep it in sync with the filters.
+ * Does nothing on pages without #spotList and #spotSearch.
+ *
+ * @returns {void}
+ */
 export function initSpotList() {
   const list = document.getElementById('spotList');
   const searchInput = document.getElementById('spotSearch');
   const countText = document.getElementById('spotCount');
   if (!list || !searchInput) return;
 
-  // Checkbox ids map to the category names used in SPOTS
+  // One checkbox per category, keyed by the category names used in SPOTS
   const checkboxes = {
     Study: document.getElementById('catStudy'),
     Dining: document.getElementById('catDining'),
@@ -29,6 +36,11 @@ export function initSpotList() {
     Greek: document.getElementById('catGreek')
   };
 
+  /**
+   * Redraw the list: keep spots whose category box is checked AND whose
+   * name contains the search text (an empty search matches everything).
+   * @returns {void}
+   */
   function render() {
     const query = searchInput.value.trim().toLowerCase();
 
@@ -40,7 +52,7 @@ export function initSpotList() {
     // aria-live on #spotCount makes screen readers announce the new count
     if (countText) countText.textContent = `Showing ${matches.length} of ${SPOTS.length} spots`;
 
-    list.replaceChildren();
+    list.replaceChildren(); // clear the old list
     if (matches.length === 0) {
       list.append(el('li', 'list-group-item text-muted', 'No spots match your filters.'));
       return;
@@ -52,10 +64,11 @@ export function initSpotList() {
     });
   }
 
+  // Redraw while typing and whenever a checkbox changes
   searchInput.addEventListener('input', render);
   Object.values(checkboxes).forEach((box) => {
     if (box) box.addEventListener('change', render);
   });
 
-  render();
+  render(); // first draw
 }

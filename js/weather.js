@@ -1,19 +1,29 @@
-// Campus Life Super App - live weather widget on the home page (Open-Meteo API)
+/**
+ * @file weather.js - live weather widget on the home page (#weather), using
+ * the free Open-Meteo forecast API (no API key needed).
+ * Docs: https://open-meteo.com/en/docs
+ *
+ * How the API call works:
+ *   1. loadWeather() shows "Loading weather…" right away.
+ *   2. fetchWeather() requests WEATHER_URL with an 8-second timeout.
+ *   3. It checks response.ok (HTTP errors like 500 do not make fetch fail
+ *      on their own), parses the JSON, and checks its shape with
+ *      isValidWeather() (added after peer code review).
+ *   4. renderWeather() builds the current conditions + 3-day forecast.
+ *   5. If any step throws, loadWeather() catches it and shows a friendly
+ *      message with a "Try again" button instead of a blank widget.
+ */
 
 import { el, parseLocalDate } from './utils.js';
 
-/* ==========================================================================
-   8. HOME PAGE: LIVE WEATHER (Open-Meteo API, no API key needed)
-   Flow: show "Loading" -> fetch -> check response.ok -> parse JSON ->
-   render. Any failure lands in the catch block, which shows a friendly
-   message and a Retry button instead of a blank widget or a console crash.
-   Docs: https://open-meteo.com/en/docs
-   ========================================================================== */
-// Jackson, MS coordinates (from the wireframe)
+/** Jackson, MS coordinates (from the wireframe). */
 const JACKSON = { latitude: 32.32, longitude: -90.18 };
 
-// Request: current conditions + daily highs/lows, in Fahrenheit, Central time.
-// forecast_days=4 returns today plus the next 3 days.
+/**
+ * Request URL. Asks for: current temperature + weather code, and daily
+ * weather code + high + low, in Fahrenheit, in Central time.
+ * forecast_days=4 returns today plus the next 3 days.
+ */
 const WEATHER_URL =
   'https://api.open-meteo.com/v1/forecast' +
   `?latitude=${JACKSON.latitude}&longitude=${JACKSON.longitude}` +
@@ -21,7 +31,13 @@ const WEATHER_URL =
   '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
   '&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=4';
 
-// Open-Meteo returns a numeric WMO weather code; translate it to text + an emoji
+/**
+ * Translate an Open-Meteo weather code (the international WMO code number)
+ * into a short description and an emoji icon.
+ *
+ * @param {number} code - WMO weather code, e.g. 0 = clear, 61 = rain.
+ * @returns {{text: string, icon: string}} Description and emoji.
+ */
 function describeWeather(code) {
   if (code === 0) return { text: 'Clear sky', icon: '☀️' };
   if (code === 1) return { text: 'Mostly clear', icon: '\u{1F324}️' };
@@ -37,17 +53,28 @@ function describeWeather(code) {
   return { text: 'Conditions unavailable', icon: '❓' };
 }
 
-// True if value is an array of numbers (null or text inside would print "NaN°")
+/**
+ * Check that a value is an array containing only numbers.
+ * (A null or a string inside would print as "NaN°" on the page.)
+ *
+ * @param {*} value - Anything.
+ * @returns {boolean} True for arrays of numbers (including an empty array).
+ */
 function isNumberArray(value) {
   return Array.isArray(value) && value.every((item) => typeof item === 'number');
 }
 
-// Data-shape check (added after peer code review): make sure every field that
-// renderWeather() uses exists and has the expected type. If the API ever
-// changes or sends a partial response, we show the friendly error instead of
-// broken text like "undefined°F".
+/**
+ * Data-shape check (added after peer code review): make sure every field
+ * that renderWeather() reads exists and has the expected type. If the API
+ * ever changes or sends a partial response, the user sees the friendly
+ * error instead of broken text like "undefined°F".
+ *
+ * @param {*} data - Parsed JSON from Open-Meteo.
+ * @returns {boolean} True if the data is safe to render.
+ */
 function isValidWeather(data) {
-  // data, data.current and data.daily must all be objects
+  // data, data.current and data.daily must all exist
   if (!data || !data.current || !data.daily) return false;
 
   // Current conditions: one temperature number and one weather code number
@@ -68,8 +95,14 @@ function isValidWeather(data) {
     daily.temperature_2m_min.length === days;
 }
 
-// Fetch and validate the weather data. Throws an Error on any problem;
-// the caller decides how to show it to the user.
+/**
+ * Request the forecast and return it only if it passes every check.
+ *
+ * @async
+ * @returns {Promise<Object>} The validated Open-Meteo response.
+ * @throws {Error} On timeout, network failure, an HTTP error status, or
+ *   data in an unexpected shape. The caller decides how to show it.
+ */
 async function fetchWeather() {
   // AbortController cancels the request if the network hangs for more than 8 seconds
   const controller = new AbortController();
@@ -97,7 +130,14 @@ async function fetchWeather() {
   }
 }
 
-// Turn the API response into DOM elements inside the weather widget
+/**
+ * Draw the weather widget: a current-conditions line ("52°F · Overcast")
+ * and a row of three forecast tiles for the next three days.
+ *
+ * @param {HTMLElement} container - The #weather element.
+ * @param {Object} data - Validated Open-Meteo response.
+ * @returns {void}
+ */
 function renderWeather(container, data) {
   const now = describeWeather(data.current.weather_code);
 
@@ -117,6 +157,8 @@ function renderWeather(container, data) {
     const day = parseLocalDate(data.daily.time[i]).toLocaleDateString('en-US', { weekday: 'short' });
     const info = describeWeather(data.daily.weather_code[i]);
     const tile = el('li', 'forecast-tile');
+    // In the tiles the emoji is the only description, so give it a text
+    // alternative (role="img" + aria-label) for screen readers
     const tileIcon = el('span', 'weather-icon', info.icon);
     tileIcon.setAttribute('aria-label', info.text);
     tileIcon.setAttribute('role', 'img');
@@ -128,10 +170,20 @@ function renderWeather(container, data) {
     forecast.append(tile);
   }
 
+  // Swap the loading message (or an old error) for the new content in one step
   container.replaceChildren(current, forecast);
 }
 
-// Show the loading state, fetch, then render or show the error fallback
+/**
+ * Show the loading state, fetch the forecast, then render it, or show the
+ * error message and a "Try again" button that runs this function again.
+ * Rapid Retry clicks are safe: the button is removed as soon as the loading
+ * message replaces it, so only one request runs at a time.
+ *
+ * @async
+ * @param {HTMLElement} container - The #weather element.
+ * @returns {Promise<void>}
+ */
 async function loadWeather(container) {
   container.replaceChildren(el('p', 'text-muted mb-0', 'Loading weather…'));
 
@@ -150,6 +202,11 @@ async function loadWeather(container) {
   }
 }
 
+/**
+ * Start the weather widget if this page has one (only index.html does).
+ *
+ * @returns {void}
+ */
 export function initWeather() {
   const container = document.getElementById('weather');
   if (container) loadWeather(container);

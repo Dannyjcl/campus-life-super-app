@@ -1,11 +1,25 @@
-// Campus Life Super App - opening-hours math for the DINING data in data.js
-// Shared by dining.js (status badges, weekly table) and home.js (next-meal card).
-// Every function takes the current time as a parameter (`now`) instead of
-// reading the clock itself, which keeps them easy to test with any date.
+/**
+ * @file hours.js - opening-hours math for the DINING data in data.js.
+ * Shared by dining.js (status badges, weekly table) and home.js (next-meal
+ * card).
+ *
+ * Every function takes the time as a parameter (`now` or `date`) instead of
+ * reading the clock itself, which makes them easy to test with any date
+ * (for example "what does it say at 2:00 PM on a Saturday?").
+ *
+ * Times in the data are "HH:MM" strings; toMinutes() turns them into
+ * "minutes after midnight" numbers so they can be compared with < and >.
+ */
 
+/** Weekday names, indexed like Date.getDay() (0 = Sunday). */
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-// Which schedule a date uses: 'weekday', 'saturday' or 'sunday'
+/**
+ * Which of a location's schedules applies on a date.
+ *
+ * @param {Date} date - Any date.
+ * @returns {'weekday'|'saturday'|'sunday'} Key into location.hours.
+ */
 function scheduleKey(date) {
   const day = date.getDay(); // 0 = Sunday ... 6 = Saturday
   if (day === 0) return 'sunday';
@@ -13,13 +27,23 @@ function scheduleKey(date) {
   return 'weekday';
 }
 
-// "07:30" -> 450 (minutes after midnight), so times can be compared as numbers
+/**
+ * Convert a clock time to minutes after midnight.
+ *
+ * @param {string} time - 24-hour "HH:MM", e.g. "07:30".
+ * @returns {number} e.g. 450 (7 × 60 + 30).
+ */
 function toMinutes(time) {
   const [hours, minutes] = time.split(':').map(Number);
   return hours * 60 + minutes;
 }
 
-// "17:00" -> "5:00 PM"
+/**
+ * Convert a 24-hour time to a 12-hour time for display.
+ *
+ * @param {string} time - 24-hour "HH:MM", e.g. "17:00".
+ * @returns {string} e.g. "5:00 PM" (and "12:00 PM" for noon, "12:00 AM" for midnight).
+ */
 export function formatTime(time) {
   const [hours, minutes] = time.split(':').map(Number);
   const suffix = hours >= 12 ? 'PM' : 'AM';
@@ -27,7 +51,12 @@ export function formatTime(time) {
   return `${hour12}:${String(minutes).padStart(2, '0')} ${suffix}`;
 }
 
-// 80 -> "1h 20m", 180 -> "3h", 45 -> "45m"
+/**
+ * Format a number of minutes as hours and minutes.
+ *
+ * @param {number} totalMinutes - e.g. 80.
+ * @returns {string} 80 -> "1h 20m", 180 -> "3h", 45 -> "45m".
+ */
 export function formatDuration(totalMinutes) {
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
@@ -36,15 +65,28 @@ export function formatDuration(totalMinutes) {
   return `${hours}h ${minutes}m`;
 }
 
-// The list of meal periods a location has on the given date
+/**
+ * A location's meal periods on a given date.
+ *
+ * @param {Object} location - One item from DINING.
+ * @param {Date} date - The day to look up.
+ * @returns {{meal: string, open: string, close: string}[]} That day's periods
+ *   (an empty array means closed all day).
+ */
 export function periodsFor(location, date) {
   return location.hours[scheduleKey(date)];
 }
 
-// Is the location open right now? Returns one of:
-//   { isOpen: true,  meal, closesIn }            closesIn = minutes until closing
-//   { isOpen: false, meal, opensAt, dayLabel }   dayLabel = 'today', 'tomorrow' or a weekday name
-//   { isOpen: false, meal: null }                no hours at all in the next week
+/**
+ * Is a location open at a given time, and if not, when does it open next?
+ *
+ * @param {Object} location - One item from DINING.
+ * @param {Date} now - The time to check.
+ * @returns {Object} One of three shapes:
+ *   { isOpen: true,  meal, closesIn }           closesIn = minutes until closing
+ *   { isOpen: false, meal, opensAt, dayLabel }  dayLabel = 'today', 'tomorrow' or a weekday name
+ *   { isOpen: false, meal: null }               no hours at all in the next week
+ */
 export function getStatus(location, now) {
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
 
@@ -77,7 +119,13 @@ export function getStatus(location, now) {
   return { isOpen: false, meal: null };
 }
 
-// Turn a getStatus() result into one readable sentence for the page
+/**
+ * Turn a getStatus() result into one sentence for the page.
+ *
+ * @param {Object} status - Result of getStatus().
+ * @returns {string} e.g. "Open for Lunch, closes in 1h 20m" or
+ *   "Closed, opens tomorrow at 7:00 AM for Breakfast".
+ */
 export function describeStatus(status) {
   if (status.isOpen) {
     return `Open for ${status.meal}, closes in ${formatDuration(status.closesIn)}`;

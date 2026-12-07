@@ -1,21 +1,38 @@
-// Campus Life Super App - upcoming public holidays (Nager.Date API, no API key)
-// Fills two spots:
-//   - index.html  #nextHoliday  -> the single next holiday, with a countdown
-//   - events.html #holidayList  -> the next few holidays as a list
-// Same safety steps as weather.js: loading message, 8-second timeout,
-// response.ok check, data-shape check, friendly error with a Retry button.
-// Docs: https://date.nager.at/Api
+/**
+ * @file holidays.js - upcoming US public holidays from the free Nager.Date
+ * API (no API key needed). Docs: https://date.nager.at/Api
+ *
+ * Fills two spots:
+ *   - index.html  #nextHoliday : the single next holiday, with a countdown
+ *   - events.html #holidayList : the next few holidays as a list
+ *
+ * How the API call works (same safety steps as weather.js):
+ *   1. loadHolidays() shows "Loading holidays…" right away.
+ *   2. fetchHolidays() requests HOLIDAYS_URL with an 8-second timeout.
+ *   3. It checks response.ok, parses the JSON, checks its shape with
+ *      isValidHolidayList(), and keeps only holidays observed in Mississippi.
+ *   4. A render function (one per page) draws the result.
+ *   5. If any step throws, loadHolidays() shows a friendly message with a
+ *      "Try again" button.
+ */
 
 import { el, parseLocalDate } from './utils.js';
 
-// Returns the public holidays for the next 365 days in the US
+/** Returns the US public holidays for the next 365 days, soonest first. */
 const HOLIDAYS_URL = 'https://date.nager.at/api/v3/NextPublicHolidays/US';
 
-// How many holidays to list on the events page
+/** How many holidays to list on the events page. */
 const LIST_LENGTH = 5;
 
-// Data-shape check: the API should send an array of objects, each with a
-// "YYYY-MM-DD" date string and a localName string (the holiday's name).
+/**
+ * Data-shape check: the API should send an array of objects, each with a
+ * "YYYY-MM-DD" date string and a localName string (the holiday's name).
+ * The regular expression /^\d{4}-\d{2}-\d{2}$/ means "exactly 4 digits,
+ * dash, 2 digits, dash, 2 digits".
+ *
+ * @param {*} data - Parsed JSON from Nager.Date.
+ * @returns {boolean} True if every item has a valid date and name.
+ */
 function isValidHolidayList(data) {
   return Array.isArray(data) && data.every((holiday) =>
     holiday &&
@@ -25,14 +42,27 @@ function isValidHolidayList(data) {
   );
 }
 
-// Some US holidays are only observed in certain states. Keep a holiday if it
-// is nationwide (global) or if Mississippi ("US-MS") is in its counties list.
+/**
+ * Some US holidays are only observed in certain states. Keep a holiday if
+ * it is nationwide (global) or if Mississippi ("US-MS") is in its list of
+ * states (the API calls that field "counties").
+ *
+ * @param {Object} holiday - One item from the API response.
+ * @returns {boolean} True if the holiday applies in Mississippi.
+ */
 function appliesToMississippi(holiday) {
   return holiday.global === true ||
     (Array.isArray(holiday.counties) && holiday.counties.includes('US-MS'));
 }
 
-// Fetch, check and filter the holiday list. Throws an Error on any problem.
+/**
+ * Request the holiday list, check it, and filter it to Mississippi.
+ *
+ * @async
+ * @returns {Promise<Object[]>} Holidays ({ date, localName, ... }), soonest first.
+ * @throws {Error} On timeout, network failure, an HTTP error status, or
+ *   data in an unexpected shape.
+ */
 async function fetchHolidays() {
   // Cancel the request if it takes longer than 8 seconds
   const controller = new AbortController();
@@ -52,19 +82,32 @@ async function fetchHolidays() {
     }
     return data.filter(appliesToMississippi);
   } finally {
+    // Always clear the timer, whether the request worked or failed
     clearTimeout(timer);
   }
 }
 
-// Whole days from today until a "YYYY-MM-DD" date (0 = today)
+/**
+ * Count whole days from today until a date.
+ *
+ * @param {string} isoDate - Date like "2026-12-25".
+ * @returns {number} 0 for today, 1 for tomorrow, and so on.
+ */
 function daysUntil(isoDate) {
   const today = new Date();
   today.setHours(0, 0, 0, 0); // compare midnight to midnight
   const msPerDay = 24 * 60 * 60 * 1000;
+  // Subtracting two Dates gives milliseconds; Math.round absorbs the extra or
+  // missing hour on daylight-saving change days
   return Math.round((parseLocalDate(isoDate) - today) / msPerDay);
 }
 
-// "Today", "Tomorrow" or "in 18 days"
+/**
+ * Friendly countdown text for a date.
+ *
+ * @param {string} isoDate - Date like "2026-12-25".
+ * @returns {string} "Today", "Tomorrow" or "in 18 days".
+ */
 function countdownText(isoDate) {
   const days = daysUntil(isoDate);
   if (days === 0) return 'Today';
@@ -72,14 +115,25 @@ function countdownText(isoDate) {
   return `in ${days} days`;
 }
 
-// "Fri, Dec 25"
+/**
+ * Short readable date.
+ *
+ * @param {string} isoDate - Date like "2026-12-25".
+ * @returns {string} e.g. "Fri, Dec 25".
+ */
 function formatDate(isoDate) {
   return parseLocalDate(isoDate).toLocaleDateString('en-US', {
     weekday: 'short', month: 'short', day: 'numeric'
   });
 }
 
-// Home page: show only the next holiday
+/**
+ * Home page version: show only the next holiday (name + date + countdown).
+ *
+ * @param {HTMLElement} container - The #nextHoliday element.
+ * @param {Object[]} holidays - Non-empty list from fetchHolidays().
+ * @returns {void}
+ */
 function renderNextHoliday(container, holidays) {
   const next = holidays[0];
   container.replaceChildren(
@@ -88,7 +142,13 @@ function renderNextHoliday(container, holidays) {
   );
 }
 
-// Events page: show the next few holidays as a list
+/**
+ * Events page version: show the next LIST_LENGTH holidays as a list.
+ *
+ * @param {HTMLElement} container - The #holidayList element.
+ * @param {Object[]} holidays - Non-empty list from fetchHolidays().
+ * @returns {void}
+ */
 function renderHolidayList(container, holidays) {
   const list = el('ul', 'list-unstyled mb-0');
   holidays.slice(0, LIST_LENGTH).forEach((holiday) => {
@@ -102,20 +162,31 @@ function renderHolidayList(container, holidays) {
   container.replaceChildren(list);
 }
 
-// Show "Loading", fetch, then draw with renderFn or show the error + Retry.
-// Rapid Retry clicks are safe: the button is removed from the page as soon as
-// the loading message replaces it, so only one request runs at a time.
+/**
+ * Show the loading state, fetch, then draw with renderFn, or show the error
+ * message and a "Try again" button that runs this function again.
+ * Passing the render function in lets both pages share this one loader.
+ * Rapid Retry clicks are safe: the button is removed from the page as soon
+ * as the loading message replaces it, so only one request runs at a time.
+ *
+ * @async
+ * @param {HTMLElement} container - Where to show the result.
+ * @param {function(HTMLElement, Object[]): void} renderFn - Draws the holidays.
+ * @returns {Promise<void>}
+ */
 async function loadHolidays(container, renderFn) {
   container.replaceChildren(el('p', 'text-muted mb-0', 'Loading holidays…'));
 
   try {
     const holidays = await fetchHolidays();
+    // Edge case: a valid but empty list
     if (holidays.length === 0) {
       container.replaceChildren(el('p', 'text-muted mb-0', 'No upcoming holidays found.'));
       return;
     }
     renderFn(container, holidays);
   } catch (err) {
+    // Log the technical detail for debugging; show the user something friendly
     console.warn('Holiday request failed:', err);
 
     const message = el('p', 'mb-2', 'Sorry, we couldn’t load the holiday list right now. Please check your connection and try again.');
@@ -126,7 +197,12 @@ async function loadHolidays(container, renderFn) {
   }
 }
 
-// Start-up: load into whichever holiday spot exists on this page
+/**
+ * Start-up: load holidays into whichever holiday spot exists on this page
+ * (#nextHoliday on the home page, #holidayList on the events page).
+ *
+ * @returns {void}
+ */
 export function initHolidays() {
   const nextHoliday = document.getElementById('nextHoliday');
   if (nextHoliday) loadHolidays(nextHoliday, renderNextHoliday);

@@ -1,13 +1,24 @@
-// Campus Life Super App - content data (sample entries, not an official schedule)
-// Kept separate from the logic files: to add an event or a campus spot,
-// edit only this file.
-// Both arrays are exported; events.js and map.js import the one they need.
+/**
+ * @file data.js - all of the app's content (sample entries, not an official
+ * Millsaps schedule). Kept separate from the logic files after peer code
+ * review: to add an event, a campus spot or dining hours, edit only this file.
+ *
+ * Each array is exported; the modules that need one import it:
+ *   EVENTS -> events.js, home.js     SPOTS -> map.js
+ *   DINING -> dining.js, home.js
+ * Stored as plain JS arrays (not a .json file) so other modules can import
+ * them directly with no extra network request.
+ */
 
 /* ==========================================================================
-   EVENTS - shown on events.html (search + category filter)
-   Stored as plain JS arrays and exported, so other modules can import them
-   directly with no extra network request.
-   date uses "YYYY-MM-DD" so it can be parsed as a local date.
+   EVENTS - shown on events.html (search, category chips, favorites)
+   Fields:
+     id        unique number (favorites are saved by id, so never reuse one)
+     title     event name
+     category  must match a chip's data-category in events.html
+     date      "YYYY-MM-DD" (parsed as a local date by parseLocalDate)
+     location  place name, shown on the card and used in the map link
+   Keep the list in date order; the page shows it in this order.
    ========================================================================== */
 export const EVENTS = [
   { id: 1, title: 'Honors Convocation',      category: 'Academic',   date: '2026-11-19', location: 'Christian Center' },
@@ -23,7 +34,10 @@ export const EVENTS = [
 
 /* ==========================================================================
    SPOTS - shown in the map.html spot list (category checkboxes + search)
-   category must match one of the checkbox groups: Study, Dining, Athletics, Greek
+   Fields:
+     id        URL-safe name ("dining-hall")
+     name      shown in the list and matched by the search box
+     category  one of the checkbox groups: Study, Dining, Athletics, Greek
    ========================================================================== */
 export const SPOTS = [
   { id: 'millsaps-wilson-library', name: 'Millsaps-Wilson Library', category: 'Study' },
@@ -38,6 +52,11 @@ export const SPOTS = [
    DINING - hours for dining.html (live open/closed status, weekly table)
    and the "Next meal" card on index.html.
    SAMPLE HOURS, not the official Millsaps schedule.
+   Fields:
+     id     must match the card's data-location attribute in dining.html
+     name   shown in the weekly hours table
+     hours  one list of meal periods per schedule: weekday (Mon-Fri),
+            saturday and sunday. Each period is { meal, open, close }.
    Times are 24-hour "HH:MM" strings; an empty list means closed all day.
    Each location's meal names must match its data-meals attribute in
    dining.html so the meal filter chips stay accurate.
